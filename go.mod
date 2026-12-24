@@ -1,3 +1,8 @@
 module example
 
 go 1.26.5
+
+require (
+	github.com/mattn/go-sqlite3 v1.14.55 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+)
