@@ -45,7 +45,7 @@ type Profile struct{
 }
 
 
-func main(){
+func main2(){
 	dbName := "users_profile.db"
 
 	db, err := sql.Open("sqlite3", dbName)
