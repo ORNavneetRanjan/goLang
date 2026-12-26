@@ -1,0 +1,109 @@
+{{define "content"}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="/public/css/style.css" />
+  </head>
+  <body>
+    <main class="page-container">
+      <section class="contact-hero">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h1>Let's Start a <span>Conversation.</span></h1>
+        <p>
+          Have a question, suggestion or just want to say hello? We'd love to
+          hear from you.
+        </p>
+      </section>
+
+      <section class="contact-layout">
+        <div class="contact-info">
+          <h2>Contact Information</h2>
+          <p>
+            Feel free to reach out to us. We'll do our best to get back to you
+            as soon as possible.
+          </p>
+
+          <div class="contact-detail">
+            <span class="contact-icon">✉</span>
+            <div>
+              <h3>Email</h3>
+              <p>support@example.com</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-icon">☎</span>
+            <div>
+              <h3>Phone</h3>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-icon">⌖</span>
+            <div>
+              <h3>Location</h3>
+              <p>India</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h2>Send Us a Message</h2>
+
+          <form action="/contact" method="POST">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Your email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="What is this about?"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="primary-button">Send Message →</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+{{end}}
