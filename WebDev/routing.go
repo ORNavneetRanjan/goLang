@@ -3,6 +3,8 @@ package main
 import (
 	"log"
 	"net/http"
+
+	"github.com/justinas/alice"
 )
 
 func main2() {
@@ -22,14 +24,19 @@ func main2() {
 func (app *application) routes() http.Handler {
   mux := http.NewServeMux()
 
+	defalutMiddleware := alice.New(app.recover, app.logger)
+	secureMiddleware := alice.New(app.session.Enable)
 	// staticDir := filepath.Join(".", "WebDev", "public")
 
 	mux.Handle("/public/", http.StripPrefix("/public/", http.FileServer(http.Dir(app.publicPath))))
-  mux.HandleFunc("/", app.home)
-	mux.HandleFunc("/login", app.login)
-	mux.HandleFunc("/register", app.register)
+  mux.Handle("/", secureMiddleware.ThenFunc(app.home))
+	mux.Handle("/login", secureMiddleware.ThenFunc(app.login))
+	mux.Handle("/submit", secureMiddleware.Append(app.requiredAUth).ThenFunc(app.submit))
+	mux.Handle("/register", secureMiddleware.ThenFunc(app.register))
 	
 	mux.HandleFunc("/contact", app.contact)
 	mux.HandleFunc("/about", app.about)
-  return mux
+
+	// middleware := app.recover(app.logger(app.session.Enable(mux)))
+  return defalutMiddleware.Then(mux)	
 }

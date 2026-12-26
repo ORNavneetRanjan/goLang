@@ -6,7 +6,9 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
+	"github.com/golangcollege/sessions"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -17,7 +19,10 @@ type application struct {
 	templates	string
 	tp				*TemplateRenderer
 	publicPath	string
+	session 	*sessions.Session
 }
+
+var secret = []byte("u46IpCV9y5Vlur8YvODJEhgOY8m9JVE4")
 
 func main() {
 
@@ -35,6 +40,9 @@ func main() {
 		templates: "./WebDev/templates",
 		publicPath: "./WebDev/public",
 	}
+
+	app.session = sessions.New(secret)
+	app.session.Lifetime = 24 * time.Hour
 
 	app.tp = NewTemplateRenderer(app.templates, true)
 
